@@ -1,0 +1,58 @@
+'use client'
+
+import { Input } from "@/components/ui/input"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Label } from "@/components/ui/label"
+import { login } from "@/app/services/auth.service"
+import { useActionState } from "react"
+import { AlertError } from "@/app/components/alert-error"
+
+export default function Login() {
+    const [state, formAction, pending] = useActionState(login, null)
+
+    return (
+        <div className="flex h-screen justify-center items-center">
+            <Card className="w-full max-w-lg py-16 px-10">
+                <CardHeader>
+                    <CardTitle className="text-5xl text-center font-bold">Login</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <form action={formAction}>
+                        <div className="flex flex-col gap-6">
+                            <div className="grid gap-4">
+                                <Label htmlFor="email">Email</Label>
+                                <Input name="email" type="email" placeholder="กรุณากรอกอีเมล" required />
+                            </div>
+                            <div className="grid gap-4">
+                                <div className="flex items-center">
+                                    <Label htmlFor="password">Password</Label>
+                                </div>
+                                <Input name="password" type="password" placeholder="กรุณากรอกรหัสผ่าน" required />
+                            </div>
+                            <div>
+                                {state?.error && (
+                                    <AlertError
+                                        title="ล็อกอินล้มเหลว"
+                                        description={state.error}
+                                    />
+                                )}
+                            </div>
+                            <div className="grid gap-2">
+                                <Button type="submit" className="w-full">
+                                    Login
+                                </Button>
+                                <Button variant="outline" className="w-full">
+                                    Register
+                                </Button>
+                            </div>
+                        </div>
+                    </form>
+                </CardContent>
+                <CardFooter className="flex-col gap-2">
+
+                </CardFooter>
+            </Card>
+        </div>
+    )
+}
