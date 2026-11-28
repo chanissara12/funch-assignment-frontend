@@ -1,10 +1,35 @@
-import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu";
-import { headers } from "next/headers";
-import Link from "next/link";
+"use client"
 
-export default async function Header() {
-    const headerRequest = await headers()
-    const user = JSON.parse(headerRequest.get('user') ?? '{}')
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { getProfile } from "../services/users.service";
+import { User } from "../models/users.model";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
+import { UserRound } from "lucide-react";
+import { logout } from "../services/auth.service";
+import { redirect, useRouter } from "next/navigation";
+
+export default function Header() {
+    const [profile, setProfile] = useState<User | null>()
+    const isAdmin = profile?.role === "admin"
+    const router = useRouter()
+
+    async function initProfile() {
+        const userProfile = await getProfile()
+
+        setProfile(userProfile)
+    }
+
+    async function handleLogout() {
+        await logout()
+        setProfile(null)
+        router.replace('/cars')
+    }
+
+    useEffect(() => {
+        initProfile()
+    }, [])
 
     return (
         <header className="w-full px-6">
@@ -16,35 +41,44 @@ export default async function Header() {
                     </Link>
 
                     <Link href="/cars" className="px-3 py-2 hover:bg-accent rounded-md">
-                        รายการรถ
+                        Car List
                     </Link>
 
-                    <Link href="/dashboard" className="px-3 py-2 hover:bg-accent rounded-md">
-                        แดชบอร์ด
+                    <Link hidden={!isAdmin} href="/admin/dashboard" className="px-3 py-2 hover:bg-accent rounded-md">
+                        Dashboard
                     </Link>
 
-                    <Link href="/user-management" className="px-3 py-2 hover:bg-accent rounded-md">
-                        จัดการผู้ใช้
+                    <Link hidden={!isAdmin} href="/admin/user-management" className="px-3 py-2 hover:bg-accent rounded-md">
+                        User Management
                     </Link>
 
-                    <Link href="/car-management" className="px-3 py-2 hover:bg-accent rounded-md">
-                        จัดการรถ
+                    <Link hidden={!isAdmin} href="/admin/car-management" className="px-3 py-2 hover:bg-accent rounded-md">
+                        Car Management
                     </Link>
 
-                    <Link href="/rent-approval" className="px-3 py-2 hover:bg-accent rounded-md">
-                        อนุมัติการเช่า
+                    <Link hidden={!isAdmin} href="/admin/rent-approval" className="px-3 py-2 hover:bg-accent rounded-md">
+                        Rent Approval
                     </Link>
                 </div>
 
                 {/* ฝั่งขวา */}
                 <div>
-                    {user?.email ? (
-                        <span className="px-3 py-2">
-                            {user.email}
-                        </span>
+                    {profile?.name ? (
+                        <DropdownMenu>
+                            <DropdownMenuTrigger render={<Button variant="outline">
+                                <UserRound />{profile.name}
+                            </Button>} />
+                            <DropdownMenuContent>
+                                <DropdownMenuGroup>
+                                    <DropdownMenuItem>Profile</DropdownMenuItem>
+                                    <DropdownMenuItem>My rented car</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => handleLogout()}>Logout</DropdownMenuItem>
+                                </DropdownMenuGroup>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
                     ) : (
                         <Link href="/login" className="px-3 py-2 hover:bg-accent rounded-md">
-                            เข้าสู่ระบบ
+                            Login
                         </Link>
                     )}
                 </div>
