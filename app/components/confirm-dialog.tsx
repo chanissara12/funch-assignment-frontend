@@ -1,25 +1,25 @@
 "use client"
 
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 import { Button } from "@/components/ui/button"
 
-interface ConfirmBookingDialogProps {
+interface ConfirmDialogProps {
   title: string
   description?: string
   open: boolean
   onOpenChange: (open: boolean) => void
   onConfirm: () => void
-  onSubClick: () => void
   actionLabel: string
-  subActionLabel: string
 }
 
 export default function ConfirmDialog({
@@ -28,31 +28,28 @@ export default function ConfirmDialog({
   open,
   onOpenChange,
   onConfirm,
-  onSubClick,
-  actionLabel,
-  subActionLabel
-}: ConfirmBookingDialogProps) {
+  actionLabel
+}: ConfirmDialogProps) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-          <DialogDescription>
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>
             {description}
-          </DialogDescription>
-        </DialogHeader>
+          </AlertDialogDescription>
+        </AlertDialogHeader>
 
-        <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={onSubClick}>
-            {subActionLabel}
-          </Button>
-          <Button onClick={onConfirm}>
+        <AlertDialogFooter>
+          <AlertDialogCancel variant="outline">
+            Cancel
+          </AlertDialogCancel>
+
+          <AlertDialogAction onClick={onConfirm}>
             {actionLabel}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }

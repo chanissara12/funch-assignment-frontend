@@ -2,25 +2,29 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Field, FieldLabel } from "@/components/ui/field";
 
 type DropdownProps = {
+    labelHidden?: boolean
     data: {
         value: string | null,
         label: string
     }[]
     selectedValue: string | null,
     onChange: (value: string | null) => void
-    label: string
-    placeholder: string
+    label?: string
+    placeholder?: string
+    canNull?: boolean
 }
 
-export default function Dropdown({ data, selectedValue, onChange, label, placeholder }: DropdownProps) {
-    data = [
-        { value: null, label: `Select ${label}` },
-        ...data
-    ]
+export default function Dropdown({ labelHidden, data, selectedValue, onChange, label, placeholder, canNull }: DropdownProps) {
+    if (canNull) {
+        data = [
+            { value: null, label: placeholder ?? "" },
+            ...data
+        ]
+    }
 
     return (
         <Field>
-            <FieldLabel>{label}</FieldLabel>
+            <FieldLabel className={labelHidden ? "hidden" : ""}>{label}</FieldLabel>
             <Select
                 items={data}
                 value={selectedValue}
