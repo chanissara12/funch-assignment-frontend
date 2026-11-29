@@ -1,3 +1,6 @@
+import { Car } from "./cars.model"
+import { User } from "./users.model"
+
 export type RentRequest = {
     startDate: Date | undefined
     endDate: Date | undefined
@@ -15,5 +18,19 @@ export type CarRentApproval = {
     day: number
     price: number
     rentAt: Date
-    approveStatusId: string
+    approvalStatusId: string
+
+    cars: Car
+    users: User
+    approvalStatus: ApprovalStatus
+}
+
+export type ApprovalStatus = {
+    id: string
+    name: string
+}
+
+export type ChangeStatusRequest = {
+    id: number
+    status: string | null
 }
