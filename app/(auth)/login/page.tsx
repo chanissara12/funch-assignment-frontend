@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { useActionState } from "react"
 import { AlertError } from "@/app/components/alert-error"
 import { login } from "@/app/services/auth.service"
+import Link from "next/link"
 
 export default function Login() {
     const [state, formAction, pending] = useActionState(login, null)
@@ -42,9 +43,11 @@ export default function Login() {
                                 <Button type="submit" className="w-full">
                                     Login
                                 </Button>
-                                <Button variant="outline" className="w-full">
-                                    Register
-                                </Button>
+                                <Link href="/register">
+                                    <Button variant="outline" className="w-full">
+                                        Register
+                                    </Button>
+                                </Link>
                             </div>
                         </div>
                     </form>
