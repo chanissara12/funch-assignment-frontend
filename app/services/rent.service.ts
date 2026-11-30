@@ -31,6 +31,56 @@ export async function getRentApproval(): Promise<CarRentApproval[]> {
     return response.json()
 }
 
+export async function getUserRentApproval(id: number): Promise<CarRentApproval[]> {
+    const response = await apiFetch('rent/' + id)
+    
+    if (!response.ok) {
+        throw new Error('Cannot fetch rent approval')
+    }
+
+    return response.json()
+}
+
+export async function getApprovalStatus(): Promise<ApprovalStatus[]> {
+    const response = await apiFetch('rent/status')
+    
+    if (!response.ok) {
+        throw new Error('Cannot fetch approval status')
+    }
+
+    return response.json()
+}
+
+export async function getBrandCount() {
+        const response = await apiFetch('rent/brand-count')
+    
+    if (!response.ok) {
+        throw new Error('Cannot fetch brands count')
+    }
+
+    return response.json()
+}
+
+export async function getCountryCount() {
+        const response = await apiFetch('rent/country-count')
+    
+    if (!response.ok) {
+        throw new Error('Cannot fetch countries count')
+    }
+
+    return response.json()
+}
+
+export async function getCarCount() {
+        const response = await apiFetch('rent/car-count')
+    
+    if (!response.ok) {
+        throw new Error('Cannot fetch cars name count')
+    }
+
+    return response.json()
+}
+
 export async function changeApprovalStatus(changeStatusRequest: ChangeStatusRequest) {
     const response = await apiFetch('rent/status', {
         method: 'PATCH',
@@ -47,16 +97,6 @@ export async function changeApprovalStatus(changeStatusRequest: ChangeStatusRequ
     return response.json()
 }
 
-export async function getApprovalStatus(): Promise<ApprovalStatus[]> {
-    const response = await apiFetch('rent/status')
-    
-    if (!response.ok) {
-        throw new Error('Cannot fetch approval status')
-    }
-
-    return response.json()
-}
-
 export async function deleteRentRequest(id: number) {
     const response = await apiFetch('rent/' + id, {
         method: 'DELETE',
@@ -66,7 +106,7 @@ export async function deleteRentRequest(id: number) {
     })
 
     if (!response.ok) {
-        throw new Error('Cannot change rent approval status')
+        throw new Error('Cannot delete rent approval')
     }
 
     return response.json()
