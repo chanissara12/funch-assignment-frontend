@@ -50,14 +50,16 @@ export default function Cars() {
             selectedValue={selectedBrand}
             onChange={setSelectedBrand}
             label="Brand"
-            placeholder="select car brand" />
+            placeholder="Select Brand"
+            canNull={true} />
         </div>
         <Dropdown
           data={countries}
           selectedValue={selectedCountry}
           onChange={setSelectedCountry}
           label="Country"
-          placeholder="select country" />
+          placeholder="Select Country"
+          canNull={true} />
       </div>
       <Suspense fallback={<Loading />}>
         <CarList brandId={selectedBrand} countryId={selectedCountry} />

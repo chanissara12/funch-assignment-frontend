@@ -1,24 +1,34 @@
 import { Car } from "../models/cars.model"
 import { DayHour } from "../models/time.model"
 
-export function calDayAndHour(startDate: Date | undefined, endDate: Date | undefined): DayHour {
-    if (startDate != undefined && endDate != undefined) {
-        let startHour = startDate.getHours()
-        let endHour = endDate.getHours()
-        let days = endDate.getDate() - startDate.getDate()
-        let hours = Math.ceil(endHour - startHour)
-        if (startHour > endHour) {
-            days--
-            hours = Math.ceil((24 - startHour) + endHour)
+export function calDayAndHour(
+    startDate: Date | undefined,
+    endDate: Date | undefined
+): DayHour {
+    if (startDate && endDate) {
+        const diffMs = endDate.getTime() - startDate.getTime()
+
+        if (diffMs <= 0) {
+            return { days: 0, hours: 0 }
         }
 
-        //เพิ่มวันถ้าเกิน 8 ชม / คืนรถเกิน 14.00 
-        if (( hours > 8 || endHour > 14 ) && hours != 0) {
+        // คำนวณระยะเวลาทั้งหมดเป็นชั่วโมง และปัดขึ้น
+        const totalHours = Math.ceil(diffMs / (1000 * 60 * 60))
+
+        let days = Math.floor(totalHours / 24)
+        let hours = totalHours % 24
+
+        const endHour = endDate.getHours()
+
+        // เพิ่มวันถ้าเกิน 8 ชม. / คืนรถเกิน 14.00
+        if ((hours > 8 || endHour >= 14) && hours !== 0) {
             days++
             hours = 0
         }
-        return { days: days, hours: hours }
+
+        return { days, hours }
     }
+
     return { days: 0, hours: 0 }
 }
 

@@ -70,8 +70,7 @@ export default function Header() {
                             </Button>} />
                             <DropdownMenuContent>
                                 <DropdownMenuGroup>
-                                    <DropdownMenuItem>Profile</DropdownMenuItem>
-                                    <DropdownMenuItem>My rented car</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => router.replace('/cars/my-rent-car')}>My rented car</DropdownMenuItem>
                                     <DropdownMenuItem onClick={() => handleLogout()}>Logout</DropdownMenuItem>
                                 </DropdownMenuGroup>
                             </DropdownMenuContent>

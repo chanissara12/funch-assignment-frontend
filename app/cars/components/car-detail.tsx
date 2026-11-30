@@ -63,18 +63,16 @@ export default function CarDetailContent({ id }: Props) {
     }
 
     return (
-        <div className="flex flex-row my-8">
+        <div className="grid grid-cols-2 m-16 gap-8">
             <Image
                 src={car.imgSrc}
                 alt={car.name}
                 width={700}
                 height={500}
             />
-
-            <div>
-                {car.name}
-
-                <div className="flex flex-col gap-4 items-start">
+            <div className="flex flex-col gap-8">
+                <div className="text-4xl">{car.name}</div>
+                <div className="flex flex-col gap-4">
                     <DateTimePicker
                         label="Pickup Date"
                         value={pickupDate}
@@ -88,21 +86,17 @@ export default function CarDetailContent({ id }: Props) {
                     />
                 </div>
 
-                <div className="flex justify-between">
+                <div className="grid grid-cols-2 items-center">
                     <div>
-                        <div>
-                            Rental fee per hour {car.perHourRentRate} Baht
+                        <div>Rental duration</div>
+                        <div className="flex text-3xl items-center">
+                            {calDayAndHour(pickupDate, returnDate).days} day {calDayAndHour(pickupDate, returnDate).hours} hour
                         </div>
-                        <div>
-                            Rental fee per day {car.perDayRentRate} Baht
-                        </div>
-                        <div>
-                            Rent duration {calDayAndHour(pickupDate, returnDate).days} day {calDayAndHour(pickupDate, returnDate).hours} hour
-                        </div>
+                        
                     </div>
-                    <div>
-                        <div>Current Rental fee</div>
-                        <div className="flex text-4xl items-center">
+                    <div className="grid justify-center">
+                        <div className="flex justify-center">Current Rental fee</div>
+                        <div className="text-4xl">
                             {calPrice(
                                 car,
                                 calDayAndHour(pickupDate, returnDate).days,
@@ -110,34 +104,43 @@ export default function CarDetailContent({ id }: Props) {
                         </div>
                     </div>
                 </div>
-                <Button onClick={() => setOpenDialog(true)}>Rent</Button>
-                <ConfirmDialog 
+
+                <div className="grid grid-cols-2 items-center">
+                    <div>
+                        <div>
+                            Rental fee per hour {car.perHourRentRate} Baht
+                        </div>
+                        <div>
+                            Rental fee per day {car.perDayRentRate} Baht
+                        </div>
+                    </div>
+                    <Button className="w-full" size="lg" onClick={() => setOpenDialog(true)}>Rent</Button>
+                </div>
+
+                <div>
+                    <div className="text-red-500">*Rentals exceeding 8 hours will be charged as a full day.</div>
+                    <div className="text-red-500">*Vehicles returned after 14.00 will be charged as an additional rental day.</div>
+                </div>
+                <ConfirmDialog
                     title="Do you want to confirm?"
                     onConfirm={() => handleConfirm()}
-                    open={openDialog} 
+                    open={openDialog}
                     onOpenChange={setOpenDialog}
-                    actionLabel="Confirm"
-                    onSubClick={() => setOpenDialog(false)} 
-                    subActionLabel="Cancel"></ConfirmDialog>
-                <ConfirmDialog 
-                    title="You have to login" 
-                    onConfirm={() => redirect('/login')} 
-                    description="กรุณา login ก่อน" 
-                    open={openLoginDialog} 
-                    onOpenChange={setOpenLoginDialog} 
-                    actionLabel="Login" 
-                    onSubClick={() => redirect('/register')} 
-                    subActionLabel="Register"></ConfirmDialog>
-                <ConfirmDialog 
-                    title="Rent Success!" 
-                    onConfirm={() => redirect('/my-car')} 
-                    open={openSuccessDialog} 
-                    onOpenChange={setOpenSuccessDialog} 
-                    actionLabel="Go to my rented car" 
-                    onSubClick={() => setOpenSuccessDialog(false)} 
-                    subActionLabel="Stay in this page"></ConfirmDialog>
-                <div className="text-red-500">*Rentals exceeding 8 hours will be charged as a full day.</div>
-                <div className="text-red-500">*Vehicles returned after 14.00 will be charged as an additional rental day.</div>
+                    actionLabel="Confirm" />
+                <ConfirmDialog
+                    title="You have to login"
+                    onConfirm={() => redirect('/login')}
+                    description="กรุณา login ก่อน"
+                    open={openLoginDialog}
+                    onOpenChange={setOpenLoginDialog}
+                    actionLabel="Login" />
+                <ConfirmDialog
+                    title="Rent Success!"
+                    onConfirm={() => redirect('/cars/my-rent-car')}
+                    description="Do you want to go to your rented car page?"
+                    open={openSuccessDialog}
+                    onOpenChange={setOpenSuccessDialog}
+                    actionLabel="Go to my rented car" />
             </div>
         </div>
     )
