@@ -3,7 +3,7 @@
 import { Brands, Car, CarFilter, Countries } from "../models/cars.model"
 import { apiFetch } from "./shared.service"
 
-export async function getCars(filter: CarFilter) {
+export async function getCars(filter?: CarFilter) {
   const params = new URLSearchParams()
 
   if (filter?.brandId) {
@@ -47,14 +47,45 @@ export async function getCar(id: number): Promise<Car> {
   return response.json()
 }
 
-export async function createCar(car: Car): Promise<Car> {
-  const response = await apiFetch('cars/', {
+export async function createCar(car: Car, img: File | null) {
+  const formData = new FormData()
+
+  formData.append("car", JSON.stringify(car))
+
+  if (img) {
+    formData.append("img", img)
+  }
+
+  const response = await apiFetch('cars', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ car }),
+    body: formData,
   })
+
+  if (!response.ok) {
+    throw new Error("Create car failed")
+  }
+
+  return response.json()
+}
+
+export async function updateCar(car: Car, img: File | null) {
+  const formData = new FormData()
+
+  formData.append("car", JSON.stringify(car))
+
+  if (img) {
+    formData.append("img", img)
+  }
+
+  const response = await apiFetch('cars', {
+    method: 'PATCH',
+    body: formData,
+  })
+
+  if (!response.ok) {
+    throw new Error("Update car failed")
+  }
+
   return response.json()
 }
 
@@ -65,5 +96,10 @@ export async function deleteCar(id: number): Promise<Car> {
       'Content-Type': 'application/json',
     },
   })
+
+  if (!response.ok) {
+    throw new Error('Cannot delete car')
+  }
+
   return response.json()
 }
